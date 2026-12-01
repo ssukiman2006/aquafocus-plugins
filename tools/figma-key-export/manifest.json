@@ -1,0 +1,9 @@
+{
+  "name": "AquaFocus Key Exporter",
+  "id": "aquafocus-key-exporter-1",
+  "apiVersion": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "description": "Read-only export of component, variable, style and icon keys from the AquaFocus file."
+}

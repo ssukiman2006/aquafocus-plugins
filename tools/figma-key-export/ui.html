@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>AquaFocus Key Exporter</title>
+  <style>
+    body { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 14px; color: #e8eef2; background: #141517; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    #status { color: #93cdea; margin-bottom: 10px; min-height: 18px; }
+    textarea { width: 100%; height: 360px; box-sizing: border-box; background: #000; color: #c9e6f5; border: 1px solid #444; border-radius: 8px; padding: 10px; font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    button { background: #3a8eba; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #444; }
+    button:hover { filter: brightness(1.12); }
+    small { display:block; margin-top:8px; color:#74828a; }
+  </style>
+</head>
+<body>
+  <h1>AquaFocus Key Exporter</h1>
+  <div id="status">Читаю файл…</div>
+  <textarea id="out" readonly spellcheck="false"></textarea>
+  <div class="row">
+    <button id="download">Скачать figma-export.json</button>
+    <button id="copy" class="secondary">Копировать JSON</button>
+  </div>
+  <small>Файл сохранится в папку «Загрузки». Передайте его агенту — он обновит references/keys.md, tokens.md и icons.md.</small>
+
+  <script>
+    const out = document.getElementById("out");
+    const status = document.getElementById("status");
+
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (!msg) return;
+      if (msg.type === "data") {
+        out.value = msg.json;
+        const data = JSON.parse(msg.json);
+        status.textContent = "Готово: " + data.components.length + " компонентов, " +
+          data.variables.length + " переменных, " + data.textStyles.length + " текстовых стилей.";
+        document.getElementById("download").disabled = false;
+        document.getElementById("copy").disabled = false;
+      } else if (msg.type === "error") {
+        status.textContent = "Ошибка: " + msg.message;
+      }
+    };
+
+    document.getElementById("download").onclick = () => {
+      const blob = new Blob([out.value], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "figma-export.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      status.textContent = "Файл сохранён в Загрузки.";
+    };
+
+    document.getElementById("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(out.value);
+        parent.postMessage({ pluginMessage: { type: "copied" } }, "*");
+        status.textContent = "JSON скопирован.";
+      } catch (e) {
+        out.select();
+        status.textContent = "Выделите текст и скопируйте вручную (⌘C).";
+      }
+    };
+
+    document.getElementById("download").disabled = true;
+    document.getElementById("copy").disabled = true;
+  </script>
+</body>
+</html>
