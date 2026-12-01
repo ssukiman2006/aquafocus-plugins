@@ -1,0 +1,9 @@
+{
+  "name": "AquaFocus DS Builder",
+  "id": "aquafocus-ds-builder-1",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "description": "Additive AquaFocus design-system foundations, tokens and components to the current Figma file."
+}
