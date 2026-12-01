@@ -1,7 +1,7 @@
 {
   "name": "aquafocus",
   "description": "Дизайн-система AquaFocus: правила сборки макетов в Figma, каталог компонентов, токены",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "ssukiman2006" },
   "keywords": ["figma", "design-system", "aquafocus", "pomodoro"]
 }

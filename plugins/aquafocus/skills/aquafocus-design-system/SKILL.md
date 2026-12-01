@@ -1,6 +1,6 @@
 ---
 name: aquafocus-design-system
-description: "v1.0.0 — Сборка макетов в Figma на дизайн-системе AquaFocus: каталог компонентов, токены, размеры, правила консистентности. Use when building any screen, form, modal, drawer, table or mobile layout in the AquaFocus Figma file or a product file that uses it; when choosing a component, color, size or token; when reviewing a mockup for consistency."
+description: "v1.0.1 — Сборка макетов в Figma на дизайн-системе AquaFocus: каталог компонентов, токены, размеры, правила консистентности. Use when building any screen, form, modal, drawer, table or mobile layout in the AquaFocus Figma file or a product file that uses it; when choosing a component, color, size or token; when reviewing a mockup for consistency."
 ---
 
 # Дизайн-система AquaFocus — как собирать макеты
@@ -26,8 +26,9 @@ https://www.figma.com/board/uuZPgIw9eGThGpxZg5FKXs/AquaFocus
 | `references/cheatsheet.md` | одностраничная шпаргалка | быстрая сверка значений |
 | `references/tokens.json` | DTCG-токены | нужен точный значение или алиас |
 | `references/figma-variables.csv` | импорт переменных в Figma | собираешь/обновляешь коллекции |
+| `references/figma-export.json` | сырая выгрузка реальных keys из Figma | нужно сверить key/alias/node id |
 
-> Сейчас `references/keys.md` помогает ориентироваться, но полного списка ключей нет: Figma MCP ещё не авторизован. Если ключ не выгружен, скажи об этом, а не рисуй похожий компонент из прямоугольников.
+> Часть ключей выгружена локальным плагином через Plugin API (MCP упёрся в лимит Starter). Но выгрузка сделана из файла `Websites`: в ней нет `TimerRing`, `FishCard`, `AquariumTank`, `RewardModal` и нет токенов AquaFocus `#3A8EBA` / `#001A91`. Если нужного ключа нет — скажи об этом, а не рисуй похожий компонент из прямоугольников.
 
 ## Железные правила
 
