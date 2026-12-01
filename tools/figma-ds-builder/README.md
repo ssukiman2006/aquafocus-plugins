@@ -4,7 +4,7 @@
 
 ## Что создаёт
 
-- 8 страниц `AquaFocus · 00…07` (Cover, Foundations, Tokens, Components, Patterns, Screens, Guidelines, Changelog).
+- 8 разделов `AquaFocus · 00…07` (Cover, Foundations, Tokens, Components, Patterns, Screens, Guidelines, Changelog) в виде фреймов на **уже существующих** страницах `Design System` и `UI/UX design`. Новые страницы не создаются — это важно для Starter-плана.
 - 3 коллекции переменных: `AquaFocus Primitives` (Default), `AquaFocus Semantic` (Dark / Light), `AquaFocus Component` (Dark / Light). Палитра `#3A8EBA`, `#001A91`, `#444444`, `#545759`, неоновые rare-цвета, spacing, radius.
 - 11 текстовых стилей `AquaFocus / …`.
 - Компоненты и сеты на странице `AquaFocus · 03 Components`: `Button` (15 вариантов), `Toggle` (2), `FishCard` (5 по редкости), `AquariumTank` (5 уровней), `TimerRing`, `Input`, `RewardModal`, плюс `SessionCard`, `StreakBadge`, `PointsPill`, `StatsChart`, `TaskRow`, `SegmentedControl`, `EmptyState`, `Modal`, `BottomSheet`.
@@ -21,4 +21,4 @@
 
 ## Повторный запуск
 
-Плагин идемпотентен по именам: страницы, фреймы и переменные с теми же именами переиспользуются. Компоненты создаются заново — если запустишь второй раз, появятся дубли с суффиксом. При необходимости удали дубли вручную.
+Плагин идемпотентен по именам: фреймы и переменные с теми же именами переиспользуются. Компоненты создаются заново — если запустишь второй раз, появятся дубли с суффиксом. При необходимости удали дубли вручную (фреймы `Button`, `Toggle`, `FishCard`, `AquariumTank` лежат на странице `Design System` ниже основных фреймов, примерно с `y = 3200`).

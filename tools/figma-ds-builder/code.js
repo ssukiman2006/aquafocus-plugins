@@ -121,10 +121,8 @@ function findChild(parent, name, type) {
   return parent.children.find((n) => n.name === name && (!type || n.type === type));
 }
 
-function getOrCreatePage(name) {
-  let p = figma.root.children.find((pg) => pg.name === name);
-  if (!p) { p = figma.createPage(); p.name = name; }
-  return p;
+function findPage(name) {
+  return figma.root.children.find((pg) => pg.name.trim() === name.trim());
 }
 
 function getOrCreateFrame(parent, name, x, y, w, h, fill) {
@@ -188,13 +186,21 @@ async function build() {
   const report = { file: figma.root.name, pages: [], counts: {}, componentSets: [], components: [], variables: {}, textStyles: 0, effects: 0 };
   const pages = {};
 
-  // 1. Pages
-  for (const [name, title, lines] of PAGE_DEFS) {
-    const page = getOrCreatePage(name);
+  // 1. Existing pages only — Starter plan forbids creating new pages.
+  const designPage = findPage("Design System") || figma.currentPage;
+  const uxPage = findPage("UI/UX design") || designPage;
+  PAGE_DEFS.forEach(([name, title, lines], i) => {
+    const page = (name.indexOf("04 ") === 0 || name.indexOf("05 ") === 0) ? uxPage : designPage;
     pages[name] = page;
-    report.pages.push({ name, id: page.id });
-    await figma.setCurrentPageAsync(page);
-    const frame = getOrCreateFrame(page, "AquaFocus / " + title, 40, 40, 1240, 860, "#141517");
+    report.pages.push({ section: name, page: page.name, pageId: page.id });
+  });
+
+  let lastPage = null;
+  for (let i = 0; i < PAGE_DEFS.length; i++) {
+    const [name, title, lines] = PAGE_DEFS[i];
+    const page = pages[name];
+    if (page !== lastPage) { await figma.setCurrentPageAsync(page); lastPage = page; }
+    const frame = getOrCreateFrame(page, "AquaFocus / " + title, 40 + i * 1300, 40, 1240, 860, "#141517");
     if (frame.children.length === 0) {
       await addText(frame, title, 40, 32, 1160, 56, 32, "Bold", "#F2F6F8");
       await addText(frame, lines.join("\n"), 40, 104, 1160, 180, 16, "Regular", "#A9B4BC");
@@ -267,7 +273,7 @@ async function build() {
 
   // 4. Token specimen swatches
   await figma.setCurrentPageAsync(pages["AquaFocus · 02 Tokens"]);
-  const tokenFrame = getOrCreateFrame(pages["AquaFocus · 02 Tokens"], "AquaFocus / Semantic swatches", 1320, 40, 1240, 1000, "#141517");
+  const tokenFrame = getOrCreateFrame(designPage, "AquaFocus / Semantic swatches", 40, 960, 1240, 1000, "#141517");
   if (tokenFrame.children.length === 0) {
     let i = 0;
     for (const [name, darkPrim] of SEMANTIC_DEFS) {
@@ -285,7 +291,7 @@ async function build() {
   }
 
   await figma.setCurrentPageAsync(pages["AquaFocus · 01 Foundations"]);
-  const foundFrame = getOrCreateFrame(pages["AquaFocus · 01 Foundations"], "AquaFocus / Palette", 1320, 40, 1240, 1200, "#141517");
+  const foundFrame = getOrCreateFrame(designPage, "AquaFocus / Palette", 1300, 960, 1240, 1200, "#141517");
   if (foundFrame.children.length === 0) {
     const keys = Object.keys(PRIMS).slice(0, 48);
     let i = 0;
@@ -306,6 +312,7 @@ async function build() {
   // 5. Components
   await figma.setCurrentPageAsync(pages["AquaFocus · 03 Components"]);
   const pageComp = pages["AquaFocus · 03 Components"];
+  const CY = 3200;
 
   const typeMap = { Primary: "button/fill", Signal: "button/signal", Secondary: "card/fillAlt", Ghost: "bg/base", Icon: "button/fill" };
   const sizeMap = { S: [64, 32, 12], M: [88, 40, 14], L: [104, 48, 16] };
@@ -316,7 +323,7 @@ async function build() {
       const [w, h, fs] = sizeMap[size];
       const c = await makeComponent("Type=" + type + ", Size=" + size, w, h, compVars[typeMap[type]], varHex[typeMap[type]], type === "Icon" ? "★" : "Continue", "#FFFFFF");
       c.x = 40 + (bi % 5) * 130;
-      c.y = 40 + Math.floor(bi / 5) * 70;
+      c.y = CY + Math.floor(bi / 5) * 70;
       buttonVariants.push(c);
       report.components.push({ name: c.name, id: c.id, key: c.key });
       bi++;
@@ -325,7 +332,7 @@ async function build() {
   try {
     const set = figma.combineAsVariants(buttonVariants);
     set.name = "Button";
-    set.x = 40; set.y = 420;
+    set.x = 40; set.y = CY + 380;
     report.componentSets.push({ name: set.name, id: set.id, key: set.key, variants: buttonVariants.length });
   } catch (e) {}
 
@@ -334,13 +341,13 @@ async function build() {
   for (let i = 0; i < toggleDefs.length; i++) {
     const [state, bg] = toggleDefs[i];
     const c = await makeComponent("State=" + state, 72, 40, semVars[bg], varHex[bg], state, "#FFFFFF");
-    c.x = 800 + i * 100; c.y = 40;
+    c.x = 800 + i * 100; c.y = CY;
     toggleVariants.push(c);
     report.components.push({ name: c.name, id: c.id, key: c.key });
   }
   try {
     const set = figma.combineAsVariants(toggleVariants);
-    set.name = "Toggle"; set.x = 800; set.y = 140;
+    set.name = "Toggle"; set.x = 800; set.y = CY + 100;
     report.componentSets.push({ name: set.name, id: set.id, key: set.key, variants: 2 });
   } catch (e) {}
 
@@ -353,33 +360,33 @@ async function build() {
     dot.name = "Rarity dot"; dot.resize(24, 24); dot.x = 78; dot.y = 70;
     dot.fills = [{ type: "SOLID", color: rgb(PRIMS[prim]) }];
     c.appendChild(dot);
-    c.x = 1120 + i * 200; c.y = 40;
+    c.x = 1120 + i * 200; c.y = CY;
     fishVariants.push(c);
     report.components.push({ name: c.name, id: c.id, key: c.key });
   }
   try {
     const set = figma.combineAsVariants(fishVariants);
-    set.name = "FishCard"; set.x = 1120; set.y = 300;
+    set.name = "FishCard"; set.x = 1120; set.y = CY + 260;
     report.componentSets.push({ name: set.name, id: set.id, key: set.key, variants: 5 });
   } catch (e) {}
 
   const tankVariants = [];
   for (let level = 1; level <= 5; level++) {
     const c = await makeComponent("Level=" + level, 240, 160, semVars["bg/surface"], PRIMS["Slate/900"], "Tank L" + level, "#C9E6F5");
-    c.x = 40 + (level - 1) * 260; c.y = 620;
+    c.x = 40 + (level - 1) * 260; c.y = CY + 580;
     tankVariants.push(c);
     report.components.push({ name: c.name, id: c.id, key: c.key });
   }
   try {
     const set = figma.combineAsVariants(tankVariants);
-    set.name = "AquariumTank"; set.x = 40; set.y = 820;
+    set.name = "AquariumTank"; set.x = 40; set.y = CY + 780;
     report.componentSets.push({ name: set.name, id: set.id, key: set.key, variants: 5 });
   } catch (e) {}
 
   const timer = figma.createComponent();
   timer.name = "TimerRing / Focus";
   timer.resize(200, 200);
-  timer.x = 1360; timer.y = 620;
+  timer.x = 1360; timer.y = CY + 580;
   timer.fills = [];
   const ring = figma.createEllipse();
   ring.name = "Ring"; ring.resize(176, 176); ring.x = 12; ring.y = 12;
@@ -391,11 +398,11 @@ async function build() {
   report.components.push({ name: timer.name, id: timer.id, key: timer.key });
 
   const input = await makeComponent("Input / Text / M", 280, 48, semVars["bg/surface2"], PRIMS["Slate/700"], "Placeholder", "#A9B4BC");
-  input.x = 1360; input.y = 860;
+  input.x = 1360; input.y = CY + 820;
   report.components.push({ name: input.name, id: input.id, key: input.key });
 
   const reward = await makeComponent("RewardModal / Reveal", 320, 220, semVars["bg/surface2"], PRIMS["Slate/700"], "Reward unlocked!", "#F2F6F8");
-  reward.x = 1700; reward.y = 620;
+  reward.x = 1700; reward.y = CY + 580;
   await addText(reward, "Новая рыбка добавлена в аквариум", 20, 150, 280, 32, 12, "Regular", "#A9B4BC");
   report.components.push({ name: reward.name, id: reward.id, key: reward.key });
 
@@ -413,7 +420,7 @@ async function build() {
   for (let i = 0; i < singles.length; i++) {
     const [name, label, w, h] = singles[i];
     const c = await makeComponent(name, w, h, semVars["bg/surface"], PRIMS["Slate/900"], label, "#F2F6F8");
-    c.x = 1700 + (i % 2) * 360; c.y = 880 + Math.floor(i / 2) * 160;
+    c.x = 1700 + (i % 2) * 360; c.y = CY + 840 + Math.floor(i / 2) * 160;
     report.components.push({ name: c.name, id: c.id, key: c.key });
   }
 
@@ -439,7 +446,7 @@ async function build() {
   report.counts.components = report.components.length;
   report.counts.componentSets = report.componentSets.length;
   figma.ui.postMessage({ type: "done", report });
-  figma.notify("AquaFocus DS построен: страницы, токены и компоненты добавлены");
+  figma.notify("AquaFocus DS построен: разделы, токены и компоненты добавлены на существующие страницы");
 }
 
 build().catch((err) => {

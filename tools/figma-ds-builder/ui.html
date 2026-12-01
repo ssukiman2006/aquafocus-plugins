@@ -37,7 +37,7 @@
       if (msg.type === "done") {
         out.value = JSON.stringify(msg.report, null, 2);
         const r = msg.report;
-        status.textContent = "Готово: " + r.pages.length + " страниц, " +
+        status.textContent = "Готово: " + r.pages.length + " разделов, " +
           r.counts.components + " компонентов, " + r.counts.variables + " переменных, " +
           r.counts.componentSets + " компонент-сетов.";
         download.disabled = false;
