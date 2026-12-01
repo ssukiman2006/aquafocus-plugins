@@ -67,7 +67,7 @@ ln -s ~/Documents/aquafocus-plugins/plugins/aquafocus/skills/aquafocus-design-sy
 ## Статус
 
 - Дизайн-система: `1.1.0`; палитра и компоненты сверены по превью файла Figma.
-- Скилл/плагин: `1.0.2`; репозиторий `ssukiman2006/aquafocus-plugins`.
+- Скилл/плагин: `1.0.3`; репозиторий `ssukiman2006/aquafocus-plugins`.
 - Реальные keys частично выгружены локальным плагином `tools/figma-key-export` (Figma MCP Starter limited to 20 calls/month) — сырой экспорт в `references/figma-export.json`.
 - Расхождение: выгруженный файл называется `Websites` и содержит палитру `blue/teal/neutral`; в нём нет `TimerRing`, `FishCard`, `AquariumTank`, `RewardModal` и токенов `#3A8EBA`/`#001A91`. Для полной сверки нужен экспорт из файла с тем же окружением, что и спецификация AquaFocus.
 - Плагин `tools/figma-ds-builder` запущен: в Figma добавлены 8 разделов на странице `Design System`, 128 переменных в 5 коллекциях, 11 текстовых стилей и 39 компонентов. Отчёт: `references/builder-report.json`.

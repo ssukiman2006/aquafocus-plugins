@@ -1,5 +1,9 @@
 # Changelog скилла AquaFocus
 
+## 1.0.3 — 2026-12-01
+
+- Исправлены устаревшие формулировки в `SKILL.md`: ключи `TimerRing`/`FishCard`/`AquariumTank`/`RewardModal` теперь есть в `builder-report.json`, а Light на Starter описан как отдельные коллекции.
+
 ## 1.0.2 — 2026-12-01
 
 - Плагин `tools/figma-ds-builder` запущен в файле `Websites`; отчёт `builder-report.json` добавлен в `references/`.

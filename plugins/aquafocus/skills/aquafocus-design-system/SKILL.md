@@ -1,6 +1,6 @@
 ---
 name: aquafocus-design-system
-description: "v1.0.2 — Сборка макетов в Figma на дизайн-системе AquaFocus: каталог компонентов, токены, размеры, правила консистентности. Use when building any screen, form, modal, drawer, table or mobile layout in the AquaFocus Figma file or a product file that uses it; when choosing a component, color, size or token; when reviewing a mockup for consistency."
+description: "v1.0.3 — Сборка макетов в Figma на дизайн-системе AquaFocus: каталог компонентов, токены, размеры, правила консистентности. Use when building any screen, form, modal, drawer, table or mobile layout in the AquaFocus Figma file or a product file that uses it; when choosing a component, color, size or token; when reviewing a mockup for consistency."
 ---
 
 # Дизайн-система AquaFocus — как собирать макеты
@@ -29,11 +29,11 @@ https://www.figma.com/board/uuZPgIw9eGThGpxZg5FKXs/AquaFocus
 | `references/figma-export.json` | сырая выгрузка реальных keys из Figma | нужно сверить key/alias/node id |
 | `references/builder-report.json` | отчёт плагина, который добавил разделы/компоненты в Figma | сверить keys новых компонентов |
 
-> Часть ключей выгружена локальным плагином через Plugin API (MCP упёрся в лимит Starter). Но выгрузка сделана из файла `Websites`: в ней нет `TimerRing`, `FishCard`, `AquariumTank`, `RewardModal` и нет токенов AquaFocus `#3A8EBA` / `#001A91`. Если нужного ключа нет — скажи об этом, а не рисуй похожий компонент из прямоугольников.
+> Часть ключей выгружена локальным плагином через Plugin API (MCP упёрся в лимит Starter). Старый экспорт `figma-export.json` сделан из файла `Websites` без токенов AquaFocus `#3A8EBA` / `#001A91`. Зато `builder-report.json` содержит реальные keys созданных компонентов `TimerRing`, `FishCard`, `AquariumTank`, `RewardModal` и др. Если нужного ключа нет — скажи об этом, а не рисуй похожий компонент из прямоугольников.
 
 ## Железные правила
 
-1. **Dark по умолчанию.** Светлый режим — только отдельной модой `Semantic/Light`, не отдельным макетом.
+1. **Dark по умолчанию.** Светлый режим — через `AquaFocus Semantic Light` / `AquaFocus Component Light` (на Starter это отдельные коллекции, не моды), не отдельным макетом.
 2. **Сначала компоненты системы.** Всё, что в ней есть, берётся только из неё; не собирать из фреймов.
 3. **Не детачить инстансы.** Нужного состояния нет — сообщить и предложить добавить variant в мастер.
 4. **Никаких сырых значений.** Цвет, отступ, радиус, тень, длительность — только переменные; текст — только стилями.
