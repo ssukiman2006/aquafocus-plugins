@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Пустой тёмный аквариум со спящей рыбкой">
+  <defs>
+    <linearGradient id="darkTank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07131C"/>
+      <stop offset="1" stop-color="#143348"/>
+    </linearGradient>
+  </defs>
+  <rect x="60" y="60" width="680" height="480" rx="32" fill="url(#darkTank)" stroke="#3A8EBA" stroke-width="6"/>
+  <path d="M60 450 Q200 420 340 450 T620 450 T740 450 L740 540 L60 540 Z" fill="#0D2231"/>
+  <g fill="none" stroke="#2E7399" stroke-width="12" stroke-linecap="round">
+    <path d="M140 480 C120 420 170 380 135 330"/>
+    <path d="M650 480 C680 420 630 380 665 330"/>
+  </g>
+  <g transform="translate(300 360)">
+    <path d="M40 50 C20 36 8 36 10 50 C8 64 20 64 40 50 Z" fill="#545759" stroke="#07131C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M36 50 C36 20 96 20 110 50 C96 80 36 80 36 50 Z" fill="#6E7C84" stroke="#07131C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M78 43 Q84 49 90 43" fill="none" stroke="#07131C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="94" cy="50" r="5" fill="#3A8EBA" opacity=".7"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".35">
+    <circle cx="240" cy="180" r="14"/><circle cx="275" cy="135" r="8"/>
+    <circle cx="540" cy="210" r="11"/>
+  </g>
+  <rect x="330" y="490" width="140" height="34" rx="17" fill="#FFFFFF" fill-opacity=".06" stroke="#3A8EBA" stroke-width="4" stroke-dasharray="8 8"/>
+</svg>

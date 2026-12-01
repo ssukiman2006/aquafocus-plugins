@@ -1,0 +1,12 @@
+{
+  "name": "aquafocus-plugins",
+  "description": "Мои плагины для дизайна в Figma",
+  "owner": { "name": "ssukiman2006" },
+  "plugins": [
+    {
+      "name": "aquafocus",
+      "source": "./plugins/aquafocus",
+      "description": "Дизайн-система AquaFocus: правила сборки макетов в Figma, каталог компонентов, токены"
+    }
+  ]
+}

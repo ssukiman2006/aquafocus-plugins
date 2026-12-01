@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Набор декора тёмного аквариума: водоросли, кораллы, ракушка, камешки и пузыри">
+  <g fill="none" stroke="#07131C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#3A8EBA" stroke-width="12">
+      <path d="M70 340 C50 270 100 230 65 170"/>
+      <path d="M110 340 C135 280 95 240 125 190"/>
+      <path d="M150 340 C130 285 170 250 145 210"/>
+    </g>
+    <g stroke="#A77BFF" stroke-width="14">
+      <path d="M250 340 L250 250 M250 295 L215 255 M250 285 L285 245"/>
+    </g>
+    <g stroke="#FFC857" stroke-width="14">
+      <path d="M320 340 L320 270 M320 305 L290 275"/>
+    </g>
+    <path d="M410 330 C410 290 470 290 470 330 C470 350 410 350 410 330 Z" fill="#93CDEA"/>
+    <path d="M420 330 Q440 305 460 330" fill="none" stroke-width="4"/>
+    <g fill="#545759">
+      <ellipse cx="535" cy="335" rx="28" ry="16"/>
+      <ellipse cx="565" cy="345" rx="20" ry="12"/>
+    </g>
+    <g stroke="#5AAED6" stroke-width="4">
+      <circle cx="200" cy="80" r="18"/><circle cx="240" cy="40" r="10"/>
+      <circle cx="470" cy="90" r="14"/><circle cx="505" cy="55" r="8"/>
+    </g>
+  </g>
+</svg>
