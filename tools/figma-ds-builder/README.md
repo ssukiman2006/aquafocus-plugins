@@ -5,7 +5,7 @@
 ## Что создаёт
 
 - 8 разделов `AquaFocus · 00…07` (Cover, Foundations, Tokens, Components, Patterns, Screens, Guidelines, Changelog) в виде фреймов на **уже существующих** страницах `Design System` и `UI/UX design`. Новые страницы не создаются — это важно для Starter-плана.
-- 3 коллекции переменных: `AquaFocus Primitives` (Default), `AquaFocus Semantic` (Dark / Light), `AquaFocus Component` (Dark / Light). Палитра `#3A8EBA`, `#001A91`, `#444444`, `#545759`, неоновые rare-цвета, spacing, radius.
+- 5 коллекций переменных по одной моде на коллекцию (ограничение Starter): `AquaFocus Primitives` (Default), `AquaFocus Semantic Dark`, `AquaFocus Semantic Light`, `AquaFocus Component Dark`, `AquaFocus Component Light`. Палитра `#3A8EBA`, `#001A91`, `#444444`, `#545759`, неоновые rare-цвета, spacing, radius. Тёмная тема — основная, светлая лежит в отдельной коллекции. Если позже появится Professional, эти коллекции можно слить в две с модами Dark/Light.
 - 11 текстовых стилей `AquaFocus / …`.
 - Компоненты и сеты на странице `AquaFocus · 03 Components`: `Button` (15 вариантов), `Toggle` (2), `FishCard` (5 по редкости), `AquariumTank` (5 уровней), `TimerRing`, `Input`, `RewardModal`, плюс `SessionCard`, `StreakBadge`, `PointsPill`, `StatsChart`, `TaskRow`, `SegmentedControl`, `EmptyState`, `Modal`, `BottomSheet`.
 - Страницу-заготовку `AquaFocus · 05 Screens` с 8 экранами.

@@ -138,12 +138,13 @@ function getOrCreateFrame(parent, name, x, y, w, h, fill) {
   return f;
 }
 
-async function getOrCreateCollection(name, modeNames) {
+async function getOrCreateCollection(name, modeName) {
   const cols = await figma.variables.getLocalVariableCollectionsAsync();
   let c = cols.find((x) => x.name === name);
   if (!c) c = figma.variables.createVariableCollection(name);
-  while (c.modes.length < modeNames.length) c.addMode(modeNames[c.modes.length]);
-  c.modes.forEach((m, i) => { if (m.name !== modeNames[i]) c.renameMode(m.modeId, modeNames[i]); });
+  // Starter plan allows only one mode per collection — never call addMode().
+  const m = c.modes[0];
+  if (m && m.name !== modeName) c.renameMode(m.modeId, modeName);
   return c;
 }
 
@@ -208,10 +209,12 @@ async function build() {
     }
   }
 
-  // 2. Variables
-  const primCol = await getOrCreateCollection("AquaFocus Primitives", ["Default"]);
-  const semCol = await getOrCreateCollection("AquaFocus Semantic", ["Dark", "Light"]);
-  const compCol = await getOrCreateCollection("AquaFocus Component", ["Dark", "Light"]);
+  // 2. Variables — Starter plan: one mode per collection, so Dark/Light are separate collections.
+  const primCol = await getOrCreateCollection("AquaFocus Primitives", "Default");
+  const semDarkCol = await getOrCreateCollection("AquaFocus Semantic Dark", "Dark");
+  const semLightCol = await getOrCreateCollection("AquaFocus Semantic Light", "Light");
+  const compDarkCol = await getOrCreateCollection("AquaFocus Component Dark", "Dark");
+  const compLightCol = await getOrCreateCollection("AquaFocus Component Light", "Light");
 
   const primVars = {};
   for (const [name, hex] of Object.entries(PRIMS)) {
@@ -231,31 +234,37 @@ async function build() {
   }
 
   const semVars = {};
+  const semLightVars = {};
   const semHex = {};
   for (const [name, darkPrim, lightPrim] of SEMANTIC_DEFS) {
-    const v = await getOrCreateVar(name, semCol, "COLOR");
-    setAlias(v, semCol, "Dark", primVars[darkPrim]);
-    setAlias(v, semCol, "Light", primVars[lightPrim]);
-    semVars[name] = v;
+    const vd = await getOrCreateVar(name, semDarkCol, "COLOR");
+    setAlias(vd, semDarkCol, "Dark", primVars[darkPrim]);
+    const vl = await getOrCreateVar(name, semLightCol, "COLOR");
+    setAlias(vl, semLightCol, "Light", primVars[lightPrim]);
+    semVars[name] = vd;
+    semLightVars[name] = vl;
     semHex[name] = PRIMS[darkPrim] || "#FFFFFF";
   }
 
   const compVars = {};
   const varHex = Object.assign({}, PRIMS, semHex);
   for (const [name, semName] of COMPONENT_DEFS) {
-    const v = await getOrCreateVar(name, compCol, "COLOR");
-    setAlias(v, compCol, "Dark", semVars[semName]);
-    setAlias(v, compCol, "Light", semVars[semName]);
-    compVars[name] = v;
+    const vd = await getOrCreateVar(name, compDarkCol, "COLOR");
+    setAlias(vd, compDarkCol, "Dark", semVars[semName]);
+    const vl = await getOrCreateVar(name, compLightCol, "COLOR");
+    setAlias(vl, compLightCol, "Light", semLightVars[semName]);
+    compVars[name] = vd;
     varHex[name] = semHex[semName] || PRIMS[semName] || "#FFFFFF";
   }
 
   report.variables = {
     primitives: primCol.variableIds.length,
-    semantic: semCol.variableIds.length,
-    component: compCol.variableIds.length
+    semanticDark: semDarkCol.variableIds.length,
+    semanticLight: semLightCol.variableIds.length,
+    componentDark: compDarkCol.variableIds.length,
+    componentLight: compLightCol.variableIds.length
   };
-  report.counts.variables = primCol.variableIds.length + semCol.variableIds.length + compCol.variableIds.length;
+  report.counts.variables = primCol.variableIds.length + semDarkCol.variableIds.length + semLightCol.variableIds.length + compDarkCol.variableIds.length + compLightCol.variableIds.length;
 
   // 3. Styles
   for (const [name, size, lh, weight, ls] of TEXT_STYLES) {
