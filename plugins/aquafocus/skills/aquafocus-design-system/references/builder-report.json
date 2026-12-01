@@ -1,0 +1,257 @@
+{
+  "file": "Websites",
+  "pages": [
+    {
+      "section": "AquaFocus · 00 Cover",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 01 Foundations",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 02 Tokens",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 03 Components",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 04 Patterns",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 05 Screens",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 06 Guidelines",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    },
+    {
+      "section": "AquaFocus · 07 Changelog",
+      "page": "Design System ",
+      "pageId": "1123:297"
+    }
+  ],
+  "counts": {
+    "variables": 128,
+    "components": 39,
+    "componentSets": 0
+  },
+  "componentSets": [],
+  "components": [
+    {
+      "name": "Type=Primary, Size=S",
+      "id": "1765:1615",
+      "key": "01e37e093c172a28b9b959afb1d9ed3e5057bb8a"
+    },
+    {
+      "name": "Type=Primary, Size=M",
+      "id": "1765:1617",
+      "key": "b280a6e01c6affb19e5797ec414b89e50d0377f4"
+    },
+    {
+      "name": "Type=Primary, Size=L",
+      "id": "1765:1619",
+      "key": "c37828098af3b50d5b67a9a2937d6df3945b69ba"
+    },
+    {
+      "name": "Type=Signal, Size=S",
+      "id": "1765:1621",
+      "key": "7c30cd617d6314c23cb0274af35befff69200a84"
+    },
+    {
+      "name": "Type=Signal, Size=M",
+      "id": "1765:1623",
+      "key": "47a4093e60b8deb27c5cf420576482150e88bf88"
+    },
+    {
+      "name": "Type=Signal, Size=L",
+      "id": "1765:1625",
+      "key": "0d64de3171d2ffe29acf6029a894279117f875be"
+    },
+    {
+      "name": "Type=Secondary, Size=S",
+      "id": "1765:1627",
+      "key": "a22a57f2348aa761d2f26aa2c473d9e117870311"
+    },
+    {
+      "name": "Type=Secondary, Size=M",
+      "id": "1765:1629",
+      "key": "0810e86192a7606b00d4f389d5ed9666329e9459"
+    },
+    {
+      "name": "Type=Secondary, Size=L",
+      "id": "1765:1631",
+      "key": "4256a731f33b06e860fe59397bfe5f1ed914ab71"
+    },
+    {
+      "name": "Type=Ghost, Size=S",
+      "id": "1765:1633",
+      "key": "0d783c8b0cfab33aaaf93f1be0c49788b5c1cb86"
+    },
+    {
+      "name": "Type=Ghost, Size=M",
+      "id": "1765:1635",
+      "key": "339dd4051e7051a113703c7dfc9bde4e6e5adc47"
+    },
+    {
+      "name": "Type=Ghost, Size=L",
+      "id": "1765:1637",
+      "key": "e8a10d9dc89268971f547cbe7593c7e9e74ff369"
+    },
+    {
+      "name": "Type=Icon, Size=S",
+      "id": "1765:1639",
+      "key": "c19a2f3418b3300d7fc13bf6737a75bd2e22106c"
+    },
+    {
+      "name": "Type=Icon, Size=M",
+      "id": "1765:1641",
+      "key": "b95fc9408306db11229b22260856751f204292df"
+    },
+    {
+      "name": "Type=Icon, Size=L",
+      "id": "1765:1643",
+      "key": "674efa364200bfd95db68ae729a33de8d6241eba"
+    },
+    {
+      "name": "State=Off",
+      "id": "1765:1645",
+      "key": "7774205a5862a009a8c9fbafb3a34353ac90fc08"
+    },
+    {
+      "name": "State=On",
+      "id": "1765:1647",
+      "key": "db2cacce8b4191254812b0a110fc69097d4a5961"
+    },
+    {
+      "name": "Rarity=Common",
+      "id": "1765:1649",
+      "key": "5922c4e09a7a258e15f45173e8c2ce767e9caa33"
+    },
+    {
+      "name": "Rarity=Uncommon",
+      "id": "1765:1652",
+      "key": "3a326feefc1a5ea1049e836356b3ff8bf5d6f84b"
+    },
+    {
+      "name": "Rarity=Rare",
+      "id": "1765:1655",
+      "key": "0148a8b40ce1a0df58437580dd00df7bbab53cb3"
+    },
+    {
+      "name": "Rarity=Epic",
+      "id": "1765:1658",
+      "key": "f383af586aa0dc5445d72e29c34d9d5b6f66fdb0"
+    },
+    {
+      "name": "Rarity=Legendary",
+      "id": "1765:1661",
+      "key": "fa15e5abaca4626cce7e2cd140b556c4b57613d5"
+    },
+    {
+      "name": "Level=1",
+      "id": "1765:1664",
+      "key": "f19f4a2b7d3a51f2abbcf0fc9d99663ab9efe1b3"
+    },
+    {
+      "name": "Level=2",
+      "id": "1765:1666",
+      "key": "2743e419a19cb28ffd8e2199281bf01a42fa06de"
+    },
+    {
+      "name": "Level=3",
+      "id": "1765:1668",
+      "key": "4801c3c7e6d3d3c3d280ec16e4982f899f14d10b"
+    },
+    {
+      "name": "Level=4",
+      "id": "1765:1670",
+      "key": "45285d8bdbf6a80648f7473a0cfecb94c2b5ae26"
+    },
+    {
+      "name": "Level=5",
+      "id": "1765:1672",
+      "key": "b9a593c6a2c3a8d30c782b8c8b1d37b3c0304dc0"
+    },
+    {
+      "name": "TimerRing / Focus",
+      "id": "1765:1674",
+      "key": "602826c4407d69252ff81eff6f58a0ae3cad923a"
+    },
+    {
+      "name": "Input / Text / M",
+      "id": "1765:1677",
+      "key": "e42af7031fb4dec78141b4dddaa59ee0fe16a3d6"
+    },
+    {
+      "name": "RewardModal / Reveal",
+      "id": "1765:1679",
+      "key": "afb3b3481c8929ca25d6a37ef5ee75e0629aae6e"
+    },
+    {
+      "name": "SessionCard",
+      "id": "1765:1682",
+      "key": "c922152590e45575cfcb0e710951376115f45b5c"
+    },
+    {
+      "name": "StreakBadge",
+      "id": "1765:1684",
+      "key": "b0ae30687d55f21a5c56f29c4eeb2e2cde2ad9af"
+    },
+    {
+      "name": "PointsPill",
+      "id": "1765:1686",
+      "key": "4f42404d8c5b8c2538718632ec1ae840cccec422"
+    },
+    {
+      "name": "StatsChart",
+      "id": "1765:1688",
+      "key": "67111c3ac8232e5ce35488ac9ed812057009fab4"
+    },
+    {
+      "name": "TaskRow",
+      "id": "1765:1690",
+      "key": "46219edc79747780934013723ee28ac9ab9b8361"
+    },
+    {
+      "name": "SegmentedControl",
+      "id": "1765:1692",
+      "key": "767ade7acb9e4b1c8b23c8223d908ca1e0a096a0"
+    },
+    {
+      "name": "EmptyState",
+      "id": "1765:1694",
+      "key": "f02a368796b1fa9304b7f3c3449854d6b817fc7e"
+    },
+    {
+      "name": "Modal",
+      "id": "1765:1696",
+      "key": "eb3895de9fd2b9c177162dd46efa791bd11114a1"
+    },
+    {
+      "name": "BottomSheet",
+      "id": "1765:1698",
+      "key": "236f88b167f86deca7d49167aee21a3579772302"
+    }
+  ],
+  "variables": {
+    "primitives": 62,
+    "semanticDark": 21,
+    "semanticLight": 21,
+    "componentDark": 12,
+    "componentLight": 12
+  },
+  "textStyles": 11,
+  "effects": 0
+}

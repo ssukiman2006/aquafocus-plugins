@@ -129,3 +129,51 @@
 ## Проверка перед вставкой
 
 Используйте **полный key** из таблицы. Короткая запись в чате обрезана — берите значение из `references/figma-export.json`.
+
+## Компоненты, созданные AquaFocus DS Builder
+
+Источник: `references/builder-report.json`. Файл: **Websites**. Все разделы добавлены на страницу `Design System ` (node id `1123:297`).
+
+> Важно: `componentSets: 0` — Figma не смогла объединить варианты в сеты (разные размеры вариантов и/или ограничения API). Список ниже — отдельные компоненты с реальными keys. Для variant-сетов нужно повторить сборку с одинаковыми размерами вариантов.
+
+| Компонент | node id | key |
+|---|---|---|
+| Type=Primary, Size=S | `1765:1615` | `01e37e093c172a28b9b959afb1d9ed3e5057bb8a` |
+| Type=Primary, Size=M | `1765:1617` | `b280a6e01c6affb19e5797ec414b89e50d0377f4` |
+| Type=Primary, Size=L | `1765:1619` | `c37828098af3b50d5b67a9a2937d6df3945b69ba` |
+| Type=Signal, Size=S | `1765:1621` | `7c30cd617d6314c23cb0274af35befff69200a84` |
+| Type=Signal, Size=M | `1765:1623` | `47a4093e60b8deb27c5cf420576482150e88bf88` |
+| Type=Signal, Size=L | `1765:1625` | `0d64de3171d2ffe29acf6029a894279117f875be` |
+| Type=Secondary, Size=S | `1765:1627` | `a22a57f2348aa761d2f26aa2c473d9e117870311` |
+| Type=Secondary, Size=M | `1765:1629` | `0810e86192a7606b00d4f389d5ed9666329e9459` |
+| Type=Secondary, Size=L | `1765:1631` | `4256a731f33b06e860fe59397bfe5f1ed914ab71` |
+| Type=Ghost, Size=S | `1765:1633` | `0d783c8b0cfab33aaaf93f1be0c49788b5c1cb86` |
+| Type=Ghost, Size=M | `1765:1635` | `339dd4051e7051a113703c7dfc9bde4e6e5adc47` |
+| Type=Ghost, Size=L | `1765:1637` | `e8a10d9dc89268971f547cbe7593c7e9e74ff369` |
+| Type=Icon, Size=S | `1765:1639` | `c19a2f3418b3300d7fc13bf6737a75bd2e22106c` |
+| Type=Icon, Size=M | `1765:1641` | `b95fc9408306db11229b22260856751f204292df` |
+| Type=Icon, Size=L | `1765:1643` | `674efa364200bfd95db68ae729a33de8d6241eba` |
+| State=Off | `1765:1645` | `7774205a5862a009a8c9fbafb3a34353ac90fc08` |
+| State=On | `1765:1647` | `db2cacce8b4191254812b0a110fc69097d4a5961` |
+| Rarity=Common | `1765:1649` | `5922c4e09a7a258e15f45173e8c2ce767e9caa33` |
+| Rarity=Uncommon | `1765:1652` | `3a326feefc1a5ea1049e836356b3ff8bf5d6f84b` |
+| Rarity=Rare | `1765:1655` | `0148a8b40ce1a0df58437580dd00df7bbab53cb3` |
+| Rarity=Epic | `1765:1658` | `f383af586aa0dc5445d72e29c34d9d5b6f66fdb0` |
+| Rarity=Legendary | `1765:1661` | `fa15e5abaca4626cce7e2cd140b556c4b57613d5` |
+| Level=1 | `1765:1664` | `f19f4a2b7d3a51f2abbcf0fc9d99663ab9efe1b3` |
+| Level=2 | `1765:1666` | `2743e419a19cb28ffd8e2199281bf01a42fa06de` |
+| Level=3 | `1765:1668` | `4801c3c7e6d3d3c3d280ec16e4982f899f14d10b` |
+| Level=4 | `1765:1670` | `45285d8bdbf6a80648f7473a0cfecb94c2b5ae26` |
+| Level=5 | `1765:1672` | `b9a593c6a2c3a8d30c782b8c8b1d37b3c0304dc0` |
+| TimerRing / Focus | `1765:1674` | `602826c4407d69252ff81eff6f58a0ae3cad923a` |
+| Input / Text / M | `1765:1677` | `e42af7031fb4dec78141b4dddaa59ee0fe16a3d6` |
+| RewardModal / Reveal | `1765:1679` | `afb3b3481c8929ca25d6a37ef5ee75e0629aae6e` |
+| SessionCard | `1765:1682` | `c922152590e45575cfcb0e710951376115f45b5c` |
+| StreakBadge | `1765:1684` | `b0ae30687d55f21a5c56f29c4eeb2e2cde2ad9af` |
+| PointsPill | `1765:1686` | `4f42404d8c5b8c2538718632ec1ae840cccec422` |
+| StatsChart | `1765:1688` | `67111c3ac8232e5ce35488ac9ed812057009fab4` |
+| TaskRow | `1765:1690` | `46219edc79747780934013723ee28ac9ab9b8361` |
+| SegmentedControl | `1765:1692` | `767ade7acb9e4b1c8b23c8223d908ca1e0a096a0` |
+| EmptyState | `1765:1694` | `f02a368796b1fa9304b7f3c3449854d6b817fc7e` |
+| Modal | `1765:1696` | `eb3895de9fd2b9c177162dd46efa791bd11114a1` |
+| BottomSheet | `1765:1698` | `236f88b167f86deca7d49167aee21a3579772302` |

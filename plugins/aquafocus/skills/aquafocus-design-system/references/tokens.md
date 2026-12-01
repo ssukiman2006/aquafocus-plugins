@@ -288,3 +288,19 @@
 | `#FFFFFF` на `#3A8EBA` | 3.65 | **только крупный текст/иконки** |
 | `#FFFFFF` на `#2E7399` | 5.21 | filled-кнопка |
 | `#F2F6F8` на `#001A91` | 12.41 | signal-кнопки |
+
+## Переменные, созданные AquaFocus DS Builder
+
+Источник: `references/builder-report.json`. Всего переменных: **128**, текстовых стилей: **11**.
+
+> Ограничение Starter: одна мода на коллекцию. Поэтому Light вынесен в отдельные коллекции, а не в моды Dark/Light.
+
+| Коллекция | Мода | Переменных |
+|---|---|---|
+| `AquaFocus Primitives` | Default | 62 |
+| `AquaFocus Semantic Dark` | Dark | 21 |
+| `AquaFocus Semantic Light` | Light | 21 |
+| `AquaFocus Component Dark` | Dark | 12 |
+| `AquaFocus Component Light` | Light | 12 |
+
+Отчёт builder содержит только счётчики коллекций, но **не содержит key переменных**. Чтобы получить реальные key новых переменных, запусти `tools/figma-key-export` в том же файле и пришли новый `figma-export.json`.
